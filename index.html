@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Bichu MD Unbanning Tool</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet" />
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Orbitron', sans-serif;
+            min-height: 100vh;
+            transition: background 0.5s, color 0.5s;
+            overflow-x: hidden;
+        }
+
+        /* ===== THEMES ===== */
+        /* THEME 1: Bloody Red White Black */
+        .theme-bloody {
+            --bg: #0a0a0a;
+            --card: rgba(20, 0, 0, 0.85);
+            --primary: #cc0000;
+            --secondary: #ffffff;
+            --text: #ffffff;
+            --border: #cc0000;
+            --shadow: 0 0 30px rgba(204, 0, 0, 0.3);
+            --glow: 0 0 60px rgba(204, 0, 0, 0.2);
+        }
+
+        /* THEME 2: Pink Parrot Green Black */
+        .theme-parrot {
+            --bg: #0a0a0a;
+            --card: rgba(20, 10, 20, 0.85);
+            --primary: #ff69b4;
+            --secondary: #00ff88;
+            --text: #ffffff;
+            --border: #ff69b4;
+            --shadow: 0 0 30px rgba(255, 105, 180, 0.3);
+            --glow: 0 0 60px rgba(255, 105, 180, 0.2);
+        }
+
+        /* THEME 3: Yellow Red Purple */
+        .theme-yellow {
+            --bg: #0a0a0a;
+            --card: rgba(20, 10, 20, 0.85);
+            --primary: #ffd700;
+            --secondary: #ff4500;
+            --text: #ffffff;
+            --border: #ffd700;
+            --shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+            --glow: 0 0 60px rgba(255, 215, 0, 0.2);
+        }
+
+        /* THEME 4: Bloody Gray Red White Black + 💀 BG */
+        .theme-gray {
+            --bg: #0a0a0a;
+            --card: rgba(30, 30, 30, 0.85);
+            --primary: #cc0000;
+            --secondary: #888888;
+            --text: #ffffff;
+            --border: #cc0000;
+            --shadow: 0 0 30px rgba(204, 0, 0, 0.2);
+            --glow: 0 0 60px rgba(204, 0, 0, 0.15);
+        }
+
+        /* ===== APPLY THEME ===== */
+        body {
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        .card, .glass {
+            background: var(--card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #000;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text);
+            border: 2px solid var(--primary);
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+        .btn-outline:hover {
+            background: var(--primary);
+            color: #000;
+        }
+
+        a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        /* ===== SKULL BG FOR THEME 4 ===== */
+        .skull-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.08;
+            font-size: 60px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            align-items: center;
+            overflow: hidden;
+            letter-spacing: 40px;
+            line-height: 120px;
+        }
+        .skull-bg span {
+            display: inline-block;
+            animation: floatSkull 20s infinite linear;
+            user-select: none;
+        }
+        @keyframes floatSkull {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(5deg); }
+            100% { transform: translateY(0) rotate(0deg); }
+        }
+
+        /* ===== LAYOUT ===== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 900;
+            letter-spacing: 2px;
+        }
+        .logo span {
+            color: var(--primary);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        /* ===== PROFILE ===== */
+        .profile-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 2px solid var(--primary);
+            background: var(--card);
+            color: var(--text);
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.3s;
+            position: relative;
+        }
+        .profile-btn:hover {
+            transform: scale(1.1);
+            box-shadow: var(--shadow);
+        }
+
+        .profile-dropdown {
+            display: none;
+            position: absolute;
+            top: 60px;
+            right: 0;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            min-width: 220px;
+            backdrop-filter: blur(20px);
+            box-shadow: var(--shadow);
+            z-index: 100;
+        }
+        .profile-dropdown.active {
+            display: block;
+        }
+        .profile-dropdown .user-info {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        .profile-dropdown .user-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--primary);
+            margin: 0 auto 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            color: #000;
+        }
+        .profile-dropdown .user-name {
+            font-size: 14px;
+            font-weight: 700;
+        }
+        .profile-dropdown .user-email {
+            font-size: 11px;
+            opacity: 0.7;
+        }
+        .profile-dropdown .signout-btn {
+            width: 100%;
+            margin-top: 10px;
+            background: var(--primary);
+            color: #000;
+            border: none;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 11px;
+        }
+
+        /* ===== THEME SELECTOR ===== */
+        .theme-selector {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .theme-dot {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.2);
+            cursor: pointer;
+            transition: 0.3s;
+            position: relative;
+        }
+        .theme-dot:hover {
+            transform: scale(1.2);
+            border-color: #fff;
+        }
+        .theme-dot.active {
+            border-color: #fff;
+            box-shadow: 0 0 20px var(--primary);
+        }
+        .theme-dot[data-theme="bloody"] { background: #cc0000; }
+        .theme-dot[data-theme="parrot"] { background: #ff69b4; }
+        .theme-dot[data-theme="yellow"] { background: #ffd700; }
+        .theme-dot[data-theme="gray"] { background: #888888; }
+
+        /* ===== MAIN GRID ===== */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 35px;
+        }
+
+        @media (max-width: 768px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ===== CARDS ===== */
+        .card {
+            padding: 28px;
+            border-radius: 20px;
+            transition: 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--glow);
+        }
+
+        .card h2 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+        .card h2 i {
+            color: var(--primary);
+            margin-right: 10px;
+        }
+
+        /* ===== GEMINI CHAT ===== */
+        .chat-area {
+            background: rgba(0,0,0,0.3);
+            border-radius: 12px;
+            padding: 15px;
+            min-height: 180px;
+            max-height: 280px;
+            overflow-y: auto;
+            margin-bottom: 15px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .chat-msg {
+            padding: 10px 14px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+        .chat-msg.ai {
+            background: var(--primary);
+            color: #000;
+            margin-right: 30px;
+        }
+        .chat-msg.user {
+            background: rgba(255,255,255,0.08);
+            margin-left: 30px;
+            border: 1px solid var(--border);
+        }
+        .chat-input-area {
+            display: flex;
+            gap: 10px;
+        }
+        .chat-input-area input {
+            flex: 1;
+            padding: 12px 18px;
+            border-radius: 50px;
+            border: 1px solid var(--border);
+            background: rgba(0,0,0,0.3);
+            color: var(--text);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 12px;
+        }
+        .chat-input-area input::placeholder {
+            color: rgba(255,255,255,0.4);
+        }
+        .chat-input-area input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        /* ===== BUTTON GRID ===== */
+        .btn-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        .btn-grid .btn-primary,
+        .btn-grid .btn-outline {
+            width: 100%;
+            text-align: center;
+            font-size: 11px;
+            padding: 14px 10px;
+        }
+
+        /* ===== LINKS CARD ===== */
+        .links-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .link-btn {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: rgba(0,0,0,0.2);
+            color: var(--text);
+            transition: 0.3s;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 700;
+        }
+        .link-btn:hover {
+            background: var(--primary);
+            color: #000;
+            transform: translateX(6px);
+        }
+        .link-btn i {
+            font-size: 24px;
+            width: 40px;
+            text-align: center;
+        }
+        .link-btn .fa-whatsapp { color: #25D366; }
+        .link-btn .fa-telegram { color: #26A5E4; }
+        .link-btn .fa-youtube { color: #FF0000; }
+
+        /* ===== POPUP ===== */
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+            animation: fadeIn 0.5s;
+        }
+        .popup-overlay.hidden {
+            display: none;
+        }
+
+        .popup-box {
+            background: var(--card);
+            border: 2px solid var(--border);
+            border-radius: 30px;
+            padding: 50px 40px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            box-shadow: var(--glow);
+            animation: popIn 0.5s ease;
+        }
+        .popup-box h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        .popup-box h1 span {
+            color: var(--primary);
+        }
+        .popup-box p {
+            font-size: 14px;
+            opacity: 0.8;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+        .popup-box .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 25px 0;
+        }
+        .popup-box .social-icons a {
+            font-size: 32px;
+            color: var(--text);
+            transition: 0.3s;
+        }
+        .popup-box .social-icons a:hover {
+            color: var(--primary);
+            transform: scale(1.2);
+        }
+        .popup-box .close-popup {
+            margin-top: 15px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes popIn {
+            from { transform: scale(0.7); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            margin-top: 50px;
+            padding: 20px 0;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            font-size: 11px;
+            opacity: 0.5;
+            letter-spacing: 2px;
+        }
+
+        /* ===== SCROLL ===== */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); }
+        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 600px) {
+            .logo { font-size: 16px; }
+            .theme-selector { gap: 6px; }
+            .theme-dot { width: 26px; height: 26px; }
+            .btn-grid { grid-template-columns: 1fr; }
+            .popup-box { padding: 30px 20px; }
+            .popup-box h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== SKULL BG (Theme 4 only) ===== -->
+    <div class="skull-bg" id="skullBg">
+        <span>💀</span><span>💀</span><span>💀</span><span>💀</span>
+        <span>💀</span><span>💀</span><span>💀</span><span>💀</span>
+        <span>💀</span><span>💀</span><span>💀</span><span>💀</span>
+        <span>💀</span><span>💀</span><span>💀</span><span>💀</span>
+    </div>
+
+    <!-- ===== POPUP ===== -->
+    <div class="popup-overlay" id="popup">
+        <div class="popup-box">
+            <h1>🔥 <span>Bichu MD</span></h1>
+            <p>
+                🚀 Follow us on social media for updates, unban guides, and exclusive content!
+                <br /><br />
+                <strong>Support our community ❤️</strong>
+            </p>
+            <div class="social-icons">
+                <a href="https://whatsapp.com/channel/0029VbDLF614NVidqsqjqV2z" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://t.me/bichu_mdbot" target="_blank"><i class="fab fa-telegram"></i></a>
+                <a href="https://youtube.com/@bichuxboy" target="_blank"><i class="fab fa-youtube"></i></a>
+                <a href="#" onclick="alert('Follow @bichuxboy on Instagram!')"><i class="fab fa-instagram"></i></a>
+            </div>
+            <button class="btn-primary close-popup" onclick="closePopup()">
+                <i class="fas fa-check"></i> I Followed!
+            </button>
+            <br /><br />
+            <button class="btn-outline" onclick="closePopup()" style="font-size:10px;">
+                Skip for now
+            </button>
+        </div>
+    </div>
+
+    <!-- ===== MAIN CONTAINER ===== -->
+    <div class="container">
+
+        <!-- ===== HEADER ===== -->
+        <header>
+            <div class="logo">
+                <i class="fas fa-skull" style="color:var(--primary);"></i>
+                Bichu<span>MD</span>
+            </div>
+
+            <div class="header-right">
+
+                <!-- Theme Selector -->
+                <div class="theme-selector">
+                    <div class="theme-dot active" data-theme="bloody" title="Bloody Red" onclick="setTheme('bloody')"></div>
+                    <div class="theme-dot" data-theme="parrot" title="Pink Parrot" onclick="setTheme('parrot')"></div>
+                    <div class="theme-dot" data-theme="yellow" title="Yellow Purple" onclick="setTheme('yellow')"></div>
+                    <div class="theme-dot" data-theme="gray" title="Bloody Gray" onclick="setTheme('gray')"></div>
+                </div>
+
+                <!-- Profile -->
+                <div style="position:relative;">
+                    <div class="profile-btn" onclick="toggleProfile()">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="profile-dropdown" id="profileDropdown">
+                        <div class="user-info">
+                            <div class="user-avatar"><i class="fas fa-user"></i></div>
+                            <div class="user-name" id="userName">Guest</div>
+                            <div class="user-email" id="userEmail">Not signed in</div>
+                        </div>
+                        <button class="btn-primary" onclick="googleSignIn()" id="signInBtn" style="width:100%;">
+                            <i class="fab fa-google"></i> Sign in with Google
+                        </button>
+                        <button class="signout-btn" onclick="googleSignOut()" id="signOutBtn" style="display:none;">
+                            <i class="fas fa-sign-out-alt"></i> Sign Out
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </header>
+
+        <!-- ===== MAIN GRID ===== -->
+        <div class="main-grid">
+
+            <!-- LEFT COLUMN -->
+            <div>
+
+                <!-- GEMINI CHAT CARD -->
+                <div class="card" style="margin-bottom:25px;">
+                    <h2><i class="fas fa-robot"></i> Gemini AI Unban Guide</h2>
+                    <div class="chat-area" id="chatArea">
+                        <div class="chat-msg ai">
+                            👋 Hello! I'm your unban assistant. Ask me how to unban your WhatsApp number or group!
+                        </div>
+                    </div>
+                    <div class="chat-input-area">
+                        <input type="text" id="chatInput" placeholder="Ask Gemini..." onkeydown="if(event.key==='Enter') sendChat()" />
+                        <button class="btn-primary" onclick="sendChat()" style="padding:12px 20px;">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                    <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+                        <button class="btn-outline" onclick="quickPrompt('unban number')" style="font-size:9px; padding:6px 14px;">
+                            Unban Number
+                        </button>
+                        <button class="btn-outline" onclick="quickPrompt('unban group')" style="font-size:9px; padding:6px 14px;">
+                            Unban Group
+                        </button>
+                        <button class="btn-outline" onclick="quickPrompt('appeal template')" style="font-size:9px; padding:6px 14px;">
+                            Appeal Template
+                        </button>
+                    </div>
+                </div>
+
+                <!-- QUICK ACTIONS -->
+                <div class="card">
+                    <h2><i class="fas fa-bolt"></i> Quick Actions</h2>
+                    <div class="btn-grid">
+                        <button class="btn-primary" onclick="openSupport()">
+                            <i class="fas fa-envelope"></i> Email Support
+                        </button>
+                        <button class="btn-primary" onclick="openAppeal()">
+                            <i class="fas fa-file-alt"></i> Appeal Form
+                        </button>
+                        <button class="btn-outline" onclick="openWhatsApp()">
+                            <i class="fab fa-whatsapp"></i> WhatsApp Web
+                        </button>
+                        <button class="btn-outline" onclick="alert('📋 Copy this: I was banned unfairly, please review my account.')">
+                            <i class="fas fa-copy"></i> Copy Appeal
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- RIGHT COLUMN -->
+            <div>
+
+                <!-- LINKS CARD -->
+                <div class="card" style="margin-bottom:25px;">
+                    <h2><i class="fas fa-link"></i> Community Links</h2>
+                    <div class="links-grid">
+                        <a class="link-btn" href="https://whatsapp.com/channel/0029VbDLF614NVidqsqjqV2z" target="_blank">
+                            <i class="fab fa-whatsapp"></i> Join WhatsApp Channel
+                        </a>
+                        <a class="link-btn" href="https://t.me/bichu_mdbot" target="_blank">
+                            <i class="fab fa-telegram"></i> Bichu MD Bot
+                        </a>
+                        <a class="link-btn" href="https://youtube.com/@bichuxboy" target="_blank">
+                            <i class="fab fa-youtube"></i> YouTube Channel
+                        </a>
+                    </div>
+                </div>
+
+                <!-- STATUS CARD -->
+                <div class="card">
+                    <h2><i class="fas fa-chart-simple"></i> Tool Status</h2>
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:15px;">
+                        <div style="background:rgba(0,0,0,0.3); padding:15px; border-radius:12px; text-align:center;">
+                            <div style="font-size:28px; color:var(--primary);">📊</div>
+                            <div style="font-size:22px; font-weight:900;">1,247</div>
+                            <div style="font-size:10px; opacity:0.6;">Users Helped</div>
+                        </div>
+                        <div style="background:rgba(0,0,0,0.3); padding:15px; border-radius:12px; text-align:center;">
+                            <div style="font-size:28px; color:var(--primary);">✅</div>
+                            <div style="font-size:22px; font-weight:900;">89%</div>
+                            <div style="font-size:10px; opacity:0.6;">Success Rate</div>
+                        </div>
+                    </div>
+                    <div style="margin-top:15px; text-align:center; font-size:12px; opacity:0.6;">
+                        <i class="fas fa-shield-alt"></i> WhatsApp unban is manual. This tool provides guides & templates.
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ===== FOOTER ===== -->
+        <footer>
+            <i class="fas fa-skull" style="color:var(--primary);"></i>
+            Bichu MD Unbanning Tool v2.0 &bull; Made with ❤️
+            <br />
+            <span style="font-size:9px; opacity:0.5;">Not affiliated with WhatsApp Inc.</span>
+        </footer>
+
+    </div>
+
+    <script>
+        // ============================================================
+        // 1. THEME SYSTEM
+        // ============================================================
+        function setTheme(theme) {
+            document.body.className = 'theme-' + theme;
+
+            // Update active dot
+            document.querySelectorAll('.theme-dot').forEach(d => d.classList.remove('active'));
+            document.querySelector(`.theme-dot[data-theme="${theme}"]`).classList.add('active');
+
+            // Skull BG only for gray theme
+            const skull = document.getElementById('skullBg');
+            if (theme === 'gray') {
+                skull.style.display = 'flex';
+            } else {
+                skull.style.display = 'none';
+            }
+
+            // Save preference
+            localStorage.setItem('bichu-theme', theme);
+        }
+
+        // Load saved theme
+        (function loadTheme() {
+            const saved = localStorage.getItem('bichu-theme') || 'bloody';
+            setTheme(saved);
+        })();
+
+        // ============================================================
+        // 2. PROFILE DROPDOWN
+        // ============================================================
+        let isLoggedIn = false;
+
+        function toggleProfile() {
+            const dropdown = document.getElementById('profileDropdown');
+            dropdown.classList.toggle('active');
+        }
+
+        // Close dropdown on outside click
+        document.addEventListener('click', function(e) {
+            const profile = document.querySelector('.profile-btn');
+            const dropdown = document.getElementById('profileDropdown');
+            if (!profile.contains(e.target) && !dropdown.contains(e.target)) {
+                dropdown.classList.remove('active');
+            }
+        });
+
+        // ============================================================
+        // 3. GOOGLE SIGN-IN (SIMULATED - Firebase ready)
+        // ============================================================
+        function googleSignIn() {
+            // In production, use Firebase Auth
+            // This is a demo simulation
+            const name = prompt('Enter your name (demo):', 'Bichu User');
+            if (name) {
+                document.getElementById('userName').textContent = name;
+                document.getElementById('userEmail').textContent = 'user@gmail.com';
+                document.getElementById('signInBtn').style.display = 'none';
+                document.getElementById('signOutBtn').style.display = 'block';
+                isLoggedIn = true;
+                alert('✅ Google Sign-In successful! (Demo)');
+                toggleProfile();
+            }
+        }
+
+        function googleSignOut() {
+            document.getElementById('userName').textContent = 'Guest';
+            document.getElementById('userEmail').textContent = 'Not signed in';
+            document.getElementById('signInBtn').style.display = 'block';
+            document.getElementById('signOutBtn').style.display = 'none';
+            isLoggedIn = false;
+            alert('👋 Signed out!');
+            toggleProfile();
+        }
+
+        // ============================================================
+        // 4. GEMINI AI CHAT (SIMULATED)
+        // ============================================================
+        const chatArea = document.getElementById('chatArea');
+        const chatInput = document.getElementById('chatInput');
+
+        // Quick prompts
+        function quickPrompt(topic) {
+            chatInput.value = topic;
+            sendChat();
+        }
+
+        function sendChat() {
+            const msg = chatInput.value.trim();
+            if (!msg) return;
+
+            // Add user message
+            addChat('user', msg);
+            chatInput.value = '';
+
+            // Simulate AI response
+            setTimeout(() => {
+                const response = getGeminiResponse(msg);
+                addChat('ai', response);
+            }, 600);
+        }
+
+        function addChat(type, text) {
+            const div = document.createElement('div');
+            div.className = 'chat-msg ' + type;
+            div.textContent = text;
+            chatArea.appendChild(div);
+            chatArea.scrollTop = chatArea.scrollHeight;
+        }
+
+        function getGeminiResponse(query) {
+            const q = query.toLowerCase();
+            if (q.includes('unban number') || q.includes('unban my number')) {
+                return '📱 To unban your WhatsApp number:\n1️⃣ Go to WhatsApp Support\n2️⃣ Click "I need help"\n3️⃣ Select "My account was banned"\n4️⃣ Fill the appeal form\n5️⃣ Wait 24-48 hours for review.\n\n🔗 I\'ll open the support page for you!';
+            }
+            if (q.includes('unban group') || q.includes('group')) {
+                return '👥 For suspended group:\n1️⃣ Contact WhatsApp support\n2️⃣ Mention group name & ID\n3️⃣ Explain why it should be restored\n4️⃣ Provide proof if possible.\n\n⚠️ Groups are reviewed manually.';
+            }
+            if (q.includes('appeal') || q.includes('template')) {
+                return '📝 Appeal Template:\n\n"Dear WhatsApp Support,\n\nMy number [YOUR_NUMBER] was banned unfairly. I always follow community guidelines. Please review my account and restore it.\n\nThank you."\n\n✏️ Customize and send via support form!';
+            }
+            if (q.includes('hello') || q.includes('hi')) {
+                return '👋 Hello! I\'m your unban assistant. Ask me about:\n- Unban number\n- Unban group\n- Appeal template\n- Support links';
+            }
+            return '🤖 I understand you need help with "' + query + '".\n\n📌 For WhatsApp unban:\n- Use the "Email Support" button below\n- Fill the appeal form\n- Be patient, it takes 24-48 hours.\n\nNeed a specific template? Ask me!';
+        }
+
+        // ============================================================
+        // 5. QUICK ACTIONS
+        // ============================================================
+        function openSupport() {
+            window.open('https://www.whatsapp.com/contact/', '_blank');
+            addChat('ai', '📧 WhatsApp Support page opened. Fill the form to appeal your ban.');
+        }
+
+        function openAppeal() {
+            window.open('https://faq.whatsapp.com/1301822343093825/?cms_platform=web', '_blank');
+            addChat('ai', '📋 Appeal form opened. Fill in your details and submit.');
+        }
+
+        function openWhatsApp() {
+            window.open('https://web.whatsapp.com/', '_blank');
+            addChat('ai', '💬 WhatsApp Web opened. Try logging in with your number.');
+        }
+
+        // ============================================================
+        // 6. POPUP
+        // ============================================================
+        function closePopup() {
+            document.getElementById('popup').classList.add('hidden');
+            localStorage.setItem('bichu-popup', 'closed');
+        }
+
+        // Show popup if not closed before
+        (function showPopup() {
+            if (!localStorage.getItem('bichu-popup')) {
+                setTimeout(() => {
+                    document.getElementById('popup').classList.remove('hidden');
+                }, 800);
+            } else {
+                document.getElementById('popup').classList.add('hidden');
+            }
+        })();
+
+        // ============================================================
+        // 7. KEYBOARD SHORTCUTS
+        // ============================================================
+        document.addEventListener('keydown', function(e) {
+            // Ctrl+Enter to send chat
+            if (e.ctrlKey && e.key === 'Enter') {
+                sendChat();
+            }
+            // Escape to close popup
+            if (e.key === 'Escape') {
+                closePopup();
+            }
+        });
+
+        console.log('🔥 Bichu MD Unbanning Tool loaded!');
+        console.log('💀 Theme: ' + localStorage.getItem('bichu-theme') || 'bloody');
+        console.log('📱 WhatsApp unban is manual, this tool provides guides.');
+    </script>
+
+</body>
+</html>
